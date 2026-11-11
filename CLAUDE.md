@@ -18,7 +18,7 @@ This is a personal Neovim configuration using the built-in **vim.pack** plugin m
 ## Key Design Decisions
 
 - **Fuzzy finding is split**: `fff.nvim` handles file finding (`<leader>sf`) and grep (`<leader>sg`, `<leader>sw`, `<leader>sz`). `fzf-lua` handles LSP actions, diagnostics, help tags, theme picker, and `vim.ui.select` override.
-- **LSP servers** are configured via `vim.lsp.enable()`/`vim.lsp.config()` (Neovim native, no mason). Configured servers: clangd, gopls, ty, ts_ls, html, cssls, eslint, jsonls, tailwindcss, nil_ls, terraformls, yamlls, lua_ls.
+- **LSP servers** are configured via `vim.lsp.enable()`/`vim.lsp.config()` (Neovim native, no mason). Configured servers: clangd, gopls, ty, tsc, html, cssls, eslint, jsonls, tailwindcss, nil_ls, terraformls, yamlls, lua_ls.
 - **Completions** use `blink.cmp` (not nvim-cmp) with default keymap preset (C-y to accept).
 - **Formatting** uses `conform.nvim` with format-on-save (disabled for C/C++). Formatters: nixfmt, stylua, ruff, prettierd/prettier, gofmt.
 - **File explorers**: NvimTree (`\` to toggle) and Oil (`-` to open parent directory).
