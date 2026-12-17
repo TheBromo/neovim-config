@@ -1,6 +1,16 @@
 return {
 	specs = { "https://github.com/dmtrKovalenko/fff.nvim" },
 	setup = function()
+		-- Fetch the library if it is missing, e.g. when the install hook was
+		-- interrupted. Runs in the background and does nothing if it exists.
+		require("fff.download").ensure_downloaded({}, function(ok, err)
+			if not ok then
+				vim.schedule(function()
+					vim.notify("fff.nvim: " .. tostring(err), vim.log.levels.WARN)
+				end)
+			end
+		end)
+
 		require("fff").setup({ prompt = "🪿 " })
 
 		vim.keymap.set("n", "<leader>sf", function()

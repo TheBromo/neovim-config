@@ -28,10 +28,14 @@ local plugin_modules = {
 -- update :packupdate
 vim.api.nvim_create_autocmd("PackChanged", {
 	callback = function(ev)
-		local name, kind, path = ev.data.spec.name, ev.data.kind, ev.data.path
+		local name, kind = ev.data.spec.name, ev.data.kind
 		if kind ~= "install" and kind ~= "update" then return end
 		if name == "fff.nvim" then
-			vim.system({ "nix", "run", ".#release" }, { cwd = path }):wait()
+			-- Download the prebuilt library from the GitHub release (falls back to
+			-- cargo build). `nix run .#release` compiled it from source, which
+			-- blocked Neovim for many minutes on a fresh machine.
+			if not ev.data.active then vim.cmd.packadd("fff.nvim") end
+			require("fff.download").download_or_build_binary()
 		end
 		if name == 'nvim-treesitter' then
 			if not ev.data.active then vim.cmd.packadd 'nvim-treesitter' end
