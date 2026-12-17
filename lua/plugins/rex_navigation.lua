@@ -1,29 +1,18 @@
--- Rex's init.lua hands <C-h/j/k/l> to Neovim while it is the focused program,
--- so Neovim decides when to leave: at the edge of its windows it asks Rex to
--- focus the neighbouring pane. This is a server call, so it works without
--- Remote Control.
-local directions = { h = "left", j = "down", k = "up", l = "right" }
-
-local function navigate(key, direction)
-	local previous = vim.api.nvim_get_current_win()
-	vim.cmd("wincmd " .. key)
-	if vim.api.nvim_get_current_win() ~= previous then return end
-
-	local session = vim.env.REX_SESSION
-	if session == nil or session == "" or vim.fn.executable("rex") ~= 1 then return end
-	vim.system({
-		"rex", "api", "call", "-s", session,
-		"session.focus_direction", vim.json.encode({ direction = direction }),
-	})
-end
-
+-- <C-h/j/k/l> move between Neovim windows and, at the edge, into the
+-- neighbouring Rex pane. The Rex half of the plugin is loaded by the rex module
+-- in nixos-config; keep both on the same version.
 return {
-	specs = {},
+	specs = {
+		{ src = "https://github.com/baggiponte/rex-navigator.nvim", version = "v0.1.1" },
+	},
 	setup = function()
-		for key, direction in pairs(directions) do
-			vim.keymap.set("n", "<C-" .. key .. ">", function() navigate(key, direction) end, {
-				desc = "Go to the " .. direction .. " window or Rex pane",
-			})
+		require("rex-navigator").setup({ wrap = false })
+
+		-- The plugin maps the keys only inside Rex.
+		if not require("rex-navigator").source_block_id() then
+			for _, key in ipairs({ "h", "j", "k", "l" }) do
+				vim.keymap.set("n", "<C-" .. key .. ">", "<C-w>" .. key, { desc = "Go to the window " .. key })
+			end
 		end
 	end,
 }

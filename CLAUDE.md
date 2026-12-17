@@ -22,7 +22,7 @@ This is a personal Neovim configuration using the built-in **vim.pack** plugin m
 - **Completions** use `blink.cmp` (not nvim-cmp) with default keymap preset (C-y to accept).
 - **Formatting** uses `conform.nvim` with format-on-save (disabled for C/C++). Formatters: nixfmt, stylua, ruff, prettierd/prettier, gofmt.
 - **File explorers**: NvimTree (`\` to toggle) and Oil (`-` to open parent directory).
-- **Window navigation**: `<C-h/j/k/l>` moves across Neovim windows and, at an edge, into the neighbouring Rex pane via `rex api call session.focus_direction`.
+- **Window navigation**: `<C-h/j/k/l>` moves across Neovim windows and, at an edge, into the neighbouring Rex pane via `rex-navigator.nvim`. Its Rex half is pinned in nixos-config (`modules/home-manager/rex`); update both together.
 - **Colorscheme** is selectable at runtime via `:Theme` and persisted to `.nvim_theme`. Default is monokai-pro.
 - **mini.nvim** provides: ai (textobjects), surround, icons (ascii style), clue (which-key replacement), statusline.
 - **fff.nvim** is built via `nix run .#release`.

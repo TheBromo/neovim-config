@@ -155,5 +155,5 @@ return {
 		vim.keymap.set("n", "<leader>bl", function()
 			dap.set_breakpoint(nil, nil, vim.fn.input("Log point message: "))
 		end, { desc = "[B]reakpoint [L]og point" })
-	end,
+	end
 }
